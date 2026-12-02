@@ -3,7 +3,7 @@ Say Arrr.
 ## Overview
 
 This repo uses Ansible to sync a standardized development environment across remote  servers and configure local machine settings. Each tool (bash, SSH, vim, zsh, git, vscode, etc.) gets its own playbook under `playbooks/`. Secrets are encrypted with Ansible Vault (AES-256) and stored in `group_vars/**/vault.yml`.
-`run.sh <name>...` — runs `playbooks/<name>/sync.yml` for each named playbook in order; arguments from the first `-`-prefixed one onward are forwarded to ansible-playbook
+`run.sh <name>...` — runs `playbooks/<name>/sync.yml` for each named playbook in order; arguments from the first `-`-prefixed one onward are forwarded to ansible-playbook, except `-H`/`--host <hosts>` (anywhere on the line), which becomes `-e target_hosts=<hosts>`: `./run.sh t3code -H coder-1`
 
 ## Assumptions
 
