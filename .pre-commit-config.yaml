@@ -1,5 +1,9 @@
 # Same checks CI runs, so they fail before a push instead of after.
 #   uv tool install pre-commit && pre-commit install
+# Installs the commit-msg hook too, so `pre-commit install` is enough.
+default_install_hook_types: [pre-commit, commit-msg]
+# Hooks without `stages` run only on commit, not on the commit message.
+default_stages: [pre-commit]
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v5.0.0
@@ -24,3 +28,13 @@ repos:
         language: system
         files: \.(ya?ml|j2)$
         pass_filenames: false
+      - id: commit-msg-format
+        name: commit message format
+        entry: scripts/check-commit-msg.sh
+        language: script
+        stages: [commit-msg]
+      - id: no-ai-attribution
+        name: no Co-Authored-By or AI attribution in commit messages
+        entry: '(?i)^co-authored-by:|generated with \[?claude'
+        language: pygrep
+        stages: [commit-msg]
