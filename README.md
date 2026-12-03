@@ -43,7 +43,7 @@ All server details which Ansible uses are stored in `inventory.ini`
 | `claude-code` | Deploys global `~/.claude/CLAUDE.md` and installs Claude Code | Remote servers |
 | `pi` | Installs the Pi coding agent (`pi`) via npm, after Node.js | Local machine |
 | `podman` | Configures the Podman machine (VM) and container services (e.g. an egress-filtering forward proxy) | Local machine |
-| `t3code` | Installs the T3 Code CLI (`t3`) to `~/.local/bin`, plus the provider CLIs listed in `roles/t3code/defaults/main.yml` | Local machine (`-e target_hosts=<group>` for remote) |
+| `t3code` | Installs the T3 Code CLI (`t3`) to `~/.local/bin`, plus the provider CLIs listed in `roles/t3code/defaults/main.yml` | Local machine (`-H <host>` / `-e target_hosts=<host>` for remote) |
 | `podman-docker` | Installs rootless Podman as a Docker drop-in (`docker` CLI, API socket, Docker Compose from GitHub) on Debian 13 hosts | Remote servers (`podman_docker`) |
 
 ## Prerequisites
@@ -137,6 +137,16 @@ ansible-playbook playbooks/shell/sync.yml -l uth
 
 # Multiple servers
 ansible-playbook playbooks/shell/sync.yml -l h100,a100
+```
+
+### Point `run.sh` at a host or group
+
+`-H`/`--host` sets `target_hosts`, which picks the hosts each `sync.yml` runs on
+(most default to `localhost`). It takes an inventory host, group or pattern:
+
+```bash
+./run.sh t3code -H coder-1            # same as -e target_hosts=coder-1
+./run.sh shell git --host REMOTE_SERVERS --check --diff
 ```
 
 ### Pass extra flags to all playbooks at once
